@@ -1,0 +1,20 @@
+/*
+	ALUNOS: RENAN BELEM BIAVATI; VITORIA IZABEL MENDES PINTO
+*/
+
+module Logger {
+    enum SeverityType { DEBUG, WARNING, ERROR, CRITICAL };
+
+    struct LogData {
+        SeverityType severity;
+        string endereco;
+        unsigned short pid;
+        long hora;
+        string msg;
+    };
+
+    interface LogServer {
+        void log(in LogData data);
+        attribute boolean verbose;
+    };
+};
